@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import "./App.scss";
 import Navbar from "./components/navbar/Navbar";
-import VideoPlayer from "./pages/video-player/VideoPlayer";
+import Player from "./pages/player/Player";
 
 function App() {
   return (
@@ -9,7 +9,7 @@ function App() {
       <Navbar></Navbar>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<VideoPlayer />} />
+          <Route path="/" element={<Player />} />
         </Routes>
       </BrowserRouter>
     </>
