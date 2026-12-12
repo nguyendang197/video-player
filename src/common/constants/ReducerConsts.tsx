@@ -1,0 +1,3 @@
+export const THEME_REDUCER_ACTIONS = {
+  CHANGE_THEME: "CHANGE_THEME",
+};
