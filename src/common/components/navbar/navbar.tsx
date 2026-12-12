@@ -1,27 +1,12 @@
-import { useReducer } from "react";
-import { ThemeReducer } from "../../reducers/theme-reducer";
-import { THEME_REDUCER_ACTIONS } from "../../constants/reducer-consts";
-import { THEMES } from "../../constants/theme-consts";
+import { useContext } from "react";
+import { ThemeContext } from "../../contexts/theme-context";
 
 const Navbar = () => {
-  const [state, dispatch] = useReducer(
-    ThemeReducer,
-    localStorage.getItem("theme") || THEMES.LIGHT,
-  );
-
-  const changeTheme = () => {
-    if (state === "light") {
-      dispatch({ type: THEME_REDUCER_ACTIONS.CHANGE_THEME, payload: "dark" });
-    }
-
-    if (state === "dark") {
-      dispatch({ type: THEME_REDUCER_ACTIONS.CHANGE_THEME, payload: "light" });
-    }
-  };
+  const { theme, changeTheme } = useContext(ThemeContext);
 
   return (
     <>
-      <div className={`navbar-container --${state}`}>
+      <div className={`navbar-container --${theme}`}>
         <div className="title">Video Player</div>
         <div className="actions">
           <a
