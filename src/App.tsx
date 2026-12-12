@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router";
+import { ThemeContext } from "./common/contexts/theme-context";
 import "./App.scss";
-import Navbar from "./components/navbar/Navbar";
-import Player from "./pages/player/Player";
-import { ThemeContext } from "./common/contexts/ThemeContext";
+import Navbar from "./common/components/navbar/navbar";
+import Player from "./features/player/components/player";
 
 function App() {
   return (

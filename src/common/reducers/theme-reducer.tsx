@@ -1,4 +1,4 @@
-import { THEME_REDUCER_ACTIONS } from "../constants/ReducerConsts";
+import { THEME_REDUCER_ACTIONS } from "../constants/reducer-consts";
 
 interface ThemeReducerAction {
   type: string;

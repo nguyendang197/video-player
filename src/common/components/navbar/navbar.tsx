@@ -1,7 +1,7 @@
 import { useReducer } from "react";
-import { ThemeReducer } from "../../common/reducers/ThemeReducer";
-import { THEME_REDUCER_ACTIONS } from "../../common/constants/ReducerConsts";
-import { THEMES } from "../../common/constants/ThemeConsts";
+import { ThemeReducer } from "../../reducers/theme-reducer";
+import { THEME_REDUCER_ACTIONS } from "../../constants/reducer-consts";
+import { THEMES } from "../../constants/theme-consts";
 
 const Navbar = () => {
   const [state, dispatch] = useReducer(

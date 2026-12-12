@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { THEMES } from "../constants/ThemeConsts";
+import { THEMES } from "../constants/theme-consts";
 
 const theme: string = localStorage.getItem("theme") || THEMES.LIGHT;
 const ThemeContext = createContext<string>(theme);
