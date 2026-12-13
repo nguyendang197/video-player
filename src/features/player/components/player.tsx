@@ -1,30 +1,36 @@
-import type { CSSProperties } from "react";
-import { VideoPlayer, VideoSkin, Video } from "@videojs/react/video";
-import '@videojs/react/video/skin.css';
+import { useRef, useState, type CSSProperties } from "react";
+import { VideoPlayer, VideoSkin } from "@videojs/react/video";
+import { YouTubeVideo } from "@videojs/react/media/youtube-video";
+import "@videojs/react/video/skin.css";
 
 const Player = () => {
+  const [youTubeUrl, setYouTubeUrl] = useState<string>("");
+  const inputRef = useRef<any>("");
+
+  const changeYouTubeUrl = () => {
+    setYouTubeUrl(inputRef.current.value);
+  };
+
   return (
     <>
-      <div className="container">
-        <div className="actions">Import</div>
-        <div className="player-container">
+      <div className="player-container">
+        <div className="actions">
+          <input ref={inputRef} />
+          <button onClick={changeYouTubeUrl}>Apply</button>
+        </div>
+        <div className="player">
           <VideoPlayer>
             <VideoSkin
               style={
                 {
-                  width: "60%",
+                  width: "100%",
                   aspectRatio: "16/9",
                   "--media-controls-before-start": "visible",
                   "--media-accent-color": "#d00606",
                 } as CSSProperties
               }
             >
-              <Video
-                src={
-                  "https://stream.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/highest.mp4"
-                }
-                playsInline
-              />
+              <YouTubeVideo src={youTubeUrl} />
             </VideoSkin>
           </VideoPlayer>
         </div>
