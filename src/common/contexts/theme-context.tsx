@@ -1,28 +1,38 @@
-import { createContext, useState } from "react";
+import { createContext, useReducer } from "react";
 import { THEMES } from "../constants/theme-consts";
+import { THEME_REDUCER_ACTIONS } from "../constants/reducer-consts";
 
 const ThemeContext = createContext<any>({});
 
-const ThemeContextProvider = ({ children }: any) => {
-  const [theme, setTheme] = useState<string>(localStorage.getItem("theme") || THEMES.LIGHT);
+const themeReducer = (state: any, action: any) => {
+  switch (action.type) {
+    default:
+      return state;
+    case THEME_REDUCER_ACTIONS.CHANGE_THEME: {
+      if (state === THEMES.LIGHT) {
+        localStorage.setItem("theme", THEMES.DARK);
+        return THEMES.DARK;
+      }
 
-  const changeTheme = () => {
-    if (theme === THEMES.LIGHT) {
-      setTheme(THEMES.DARK);
+      if (state === THEMES.DARK) {
+        localStorage.setItem("theme", THEMES.LIGHT);
+        return THEMES.LIGHT;
+      }
     }
-
-    if (theme === THEMES.DARK) {
-      setTheme(THEMES.LIGHT);
-    }
-
-    localStorage.setItem("theme", theme);
   }
+};
+
+const ThemeContextProvider = ({ children }: any) => {
+  const [state, dispatch] = useReducer(
+    themeReducer,
+    localStorage.getItem("theme") || THEMES.LIGHT,
+  );
 
   return (
-    <ThemeContext.Provider value={{theme, changeTheme}}>
+    <ThemeContext.Provider value={{ state, dispatch }}>
       {children}
     </ThemeContext.Provider>
-  )
-}
+  );
+};
 
 export { ThemeContext, ThemeContextProvider };

@@ -1,12 +1,13 @@
 import { useContext } from "react";
 import { ThemeContext } from "../../contexts/theme-context";
+import { THEME_REDUCER_ACTIONS } from "../../constants/reducer-consts";
 
 const Navbar = () => {
-  const { theme, changeTheme } = useContext(ThemeContext);
+  const { state, dispatch } = useContext(ThemeContext);
 
   return (
     <>
-      <div className={`navbar-container --${theme}`}>
+      <div className={`navbar-container --${state}`}>
         <div className="title">Video Player</div>
         <div className="actions">
           <a
@@ -15,7 +16,13 @@ const Navbar = () => {
           >
             GitHub
           </a>
-          <button onClick={changeTheme}>Theme</button>
+          <button
+            onClick={() => {
+              dispatch({ type: THEME_REDUCER_ACTIONS.CHANGE_THEME });
+            }}
+          >
+            Theme
+          </button>
         </div>
       </div>
     </>
